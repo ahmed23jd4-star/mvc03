@@ -1,6 +1,24 @@
-﻿@model IEnumerable<plan>
+@model IEnumerable<plan>
 @{
     ViewData["Title"] = "Plans";
+
+    // TempData is read once and cast once (reading it marks the value as removed).
+    var successMessage = TempData["SuccessMessage"] as string;
+    var errorMessage = TempData["ErrorMessage"] as string;
+}
+
+@if (successMessage is not null || errorMessage is not null)
+{
+    <div class="toasts">
+        @if (successMessage is not null)
+        {
+            <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>@successMessage</span><button type="button" aria-label="Close">&times;</button></div>
+        }
+        @if (errorMessage is not null)
+        {
+            <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>@errorMessage</span><button type="button" aria-label="Close">&times;</button></div>
+        }
+    </div>
 }
 
 <main class="content">

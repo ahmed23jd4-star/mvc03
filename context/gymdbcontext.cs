@@ -6,9 +6,9 @@ namespace WebApplication2.context
 {
     public class gymdbcontext: DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        // The options (provider + connection string) now come from outside, via DI.
+        public gymdbcontext(DbContextOptions<gymdbcontext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server =.; Database=Gym; Trusted_Connection=true; TrustServerCertificate=true");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
