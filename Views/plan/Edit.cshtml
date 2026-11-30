@@ -1,0 +1,60 @@
+@model plan
+@{
+    ViewData["Title"] = "Edit Plan";
+}
+
+<main class="content">
+
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">Edit plan</h1>
+            <p class="page-sub">Change the price, duration or description</p>
+        </div>
+    </div>
+
+    <div class="card-r form-card">
+        <form asp-controller="plan" asp-action="Edit" method="post">
+            <input type="hidden" asp-for="id" />
+
+            <div class="form-section">
+                <h2 class="form-section-title">Plan details</h2>
+                <p class="form-section-hint">The name is for display only and can't be changed.</p>
+
+                <div class="form-grid">
+                    <div class="field full">
+                        <label asp-for="name">Name</label>
+                        <input asp-for="name" class="input-r" readonly />
+                    </div>
+
+                    <div class="field">
+                        <label asp-for="price">Price (EGP)</label>
+                        <input asp-for="price" class="input-r" />
+                        <span asp-validation-for="price" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label asp-for="durationdays">Duration (days)</label>
+                        <input asp-for="durationdays" class="input-r" />
+                        <span asp-validation-for="durationdays" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="field full">
+                        <label asp-for="describtion">Description</label>
+                        <textarea asp-for="describtion" class="input-r"></textarea>
+                        <span asp-validation-for="describtion" class="field-validation-error"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn-r btn-outline-r" asp-controller="plan" asp-action="Index">Cancel</a>
+                <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save changes</button>
+            </div>
+        </form>
+    </div>
+
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
